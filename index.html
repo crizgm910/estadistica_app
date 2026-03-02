@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadística App | Herramientas Profesionales</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Estadística<span>App</span></div>
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#datos">Datos</a>
+            <a href="#graficas">Gráficas</a>
+            <a href="#conjuntos">Conjuntos</a>
+            <a href="#probabilidad">Probabilidad</a>
+            <a href="#combinatoria">Combinatoria</a>
+        </div>
+    </nav>
+
+    <header class="hero" id="inicio">
+        <h1>Análisis <span>Estadístico</span> Profesional</h1>
+        <p>Procesa datos, genera gráficas interactivas y resuelve problemas de probabilidad y combinatoria con nuestra plataforma avanzada.</p>
+        <a href="#datos" class="btn-primary">Empezar ahora</a>
+    </header>
+
+    <main>
+        <!-- Sección de Ingreso de Datos -->
+        <section id="datos">
+            <h2>Ingreso de Datos</h2>
+            <div class="card">
+                <h3>Panel de Control de Datos</h3>
+                <div class="input-group">
+                    <label for="data-input">Ingrese los datos numéricos separados por comas (mínimo 20 recomendado):</label>
+                    <textarea id="data-input" rows="4" placeholder="Ejemplo: 10, 15, 20, 10, 15, 30..."></textarea>
+                    <div id="data-error" class="error">Por favor, ingrese al menos 20 datos numéricos válidos.</div>
+                </div>
+                <div class="actions">
+                    <button id="btn-procesar" class="btn-primary">Calcular Estadísticas</button>
+                    <button id="btn-aleatorio" class="btn-primary" style="background-color: #333; color: #fff; border: 1px solid #f5b301;">Generar 20 Aleatorios</button>
+                </div>
+            </div>
+
+            <div id="resultados-section" style="display: none;">
+                <div class="card">
+                    <h3>Resultados Estadísticos</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">Media</span>
+                            <div id="res-media" class="stat-value">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Mediana</span>
+                            <div id="res-mediana" class="stat-value">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Moda</span>
+                            <div id="res-moda" class="stat-value">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Mínimo</span>
+                            <div id="res-minimo" class="stat-value">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Máximo</span>
+                            <div id="res-maximo" class="stat-value">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Rango</span>
+                            <div id="res-rango" class="stat-value">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Tabla de Frecuencias</h3>
+                    <div class="table-container">
+                        <table id="tabla-frecuencias">
+                            <thead>
+                                <tr>
+                                    <th>Dato (x)</th>
+                                    <th>fi</th>
+                                    <th>fr</th>
+                                    <th>Fi</th>
+                                    <th>Fr</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Se llena dinámicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Gráficas -->
+        <section id="graficas">
+            <h2>Visualización de Datos</h2>
+            <div class="charts-grid">
+                <div class="card">
+                    <h3>Histograma</h3>
+                    <canvas id="chart-histograma"></canvas>
+                </div>
+                <div class="card">
+                    <h3>Polígono de Frecuencias</h3>
+                    <canvas id="chart-poligono"></canvas>
+                </div>
+                <div class="card">
+                    <h3>Ojiva</h3>
+                    <canvas id="chart-ojiva"></canvas>
+                </div>
+                <div class="card">
+                    <h3>Diagrama de Pareto</h3>
+                    <canvas id="chart-pareto"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Conjuntos -->
+        <section id="conjuntos">
+            <h2>Operaciones con Conjuntos</h2>
+            <div class="card">
+                <div class="prob-grid">
+                    <div class="input-group">
+                        <label>Conjunto A (separado por comas):</label>
+                        <input type="text" id="set-a" placeholder="a, b, c, 1, 2">
+                    </div>
+                    <div class="input-group">
+                        <label>Conjunto B (separado por comas):</label>
+                        <input type="text" id="set-b" placeholder="b, d, 2, 3">
+                    </div>
+                </div>
+                <div class="actions">
+                    <button id="btn-union" class="btn-primary">Unión</button>
+                    <button id="btn-interseccion" class="btn-primary">Intersección</button>
+                    <button id="btn-diferencia" class="btn-primary">Diferencia (A - B)</button>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <strong>Resultado:</strong>
+                    <div id="res-conjuntos" class="stat-value" style="font-size: 1.2rem; margin-top: 0.5rem; word-break: break-all;">{ }</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Probabilidad -->
+        <section id="probabilidad">
+            <h2>Probabilidad</h2>
+            <div class="prob-grid">
+                <div class="card">
+                    <h3>Probabilidad Básica</h3>
+                    <div class="input-group">
+                        <label>Casos Favorables:</label>
+                        <input type="number" id="prob-fav" value="5">
+                    </div>
+                    <div class="input-group">
+                        <label>Casos Totales:</label>
+                        <input type="number" id="prob-total" value="20">
+                    </div>
+                    <button id="btn-calc-prob" class="btn-primary">Calcular</button>
+                    <div style="margin-top: 1rem;">
+                        <strong>P(E) = </strong> <span id="res-prob-basica" class="stat-value">0.2500</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Regla Multiplicativa</h3>
+                    <div class="input-group">
+                        <label>P(A):</label>
+                        <input type="number" id="prob-a" step="0.01" value="0.5">
+                    </div>
+                    <div class="input-group">
+                        <label>P(B | A):</label>
+                        <input type="number" id="prob-b-a" step="0.01" value="0.3">
+                    </div>
+                    <button id="btn-calc-mult" class="btn-primary">Calcular Intersección</button>
+                    <div style="margin-top: 1rem;">
+                        <strong>P(A ∩ B) = </strong> <span id="res-prob-mult" class="stat-value">0.1500</span>
+                        <p id="explicacion-mult" style="font-size: 0.8rem; color: var(--text-gray); margin-top: 0.5rem;">
+                            Explicación: La probabilidad de que ocurran ambos eventos es el producto de la probabilidad de A por la probabilidad de que ocurra B dado que ya ocurrió A.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h3>Diagrama de Árbol Dinámico</h3>
+                <p style="margin-bottom: 1rem; color: var(--text-gray);">Visualización de eventos secuenciales:</p>
+                <div id="tree-diagram">
+                    <!-- Generado por JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Combinatoria -->
+        <section id="combinatoria">
+            <h2>Combinatoria</h2>
+            <div class="card">
+                <div class="prob-grid">
+                    <div class="input-group">
+                        <label>n (Total de elementos):</label>
+                        <input type="number" id="comb-n" value="10">
+                    </div>
+                    <div class="input-group">
+                        <label>r (Elementos seleccionados):</label>
+                        <input type="number" id="comb-r" value="3">
+                    </div>
+                </div>
+                <div class="actions">
+                    <button id="btn-permutacion" class="btn-primary">Permutaciones (nPr)</button>
+                    <button id="btn-combinacion" class="btn-primary">Combinaciones (nCr)</button>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <strong>Resultado:</strong>
+                    <div id="res-combinatoria" class="stat-value">0</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-logo">Estadística<span>App</span></div>
+        <p>&copy; 2026 Plataforma Educativa de Probabilidad y Estadística.</p>
+        <p style="font-size: 0.8rem;">Diseñado para estudiantes y profesionales. Compatible con GitHub Pages.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/estadistica.js"></script>
+    <script src="js/frecuencias.js"></script>
+    <script src="js/graficas.js"></script>
+    <script src="js/conjuntos.js"></script>
+    <script src="js/probabilidad.js"></script>
+    <script src="js/combinatoria.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
